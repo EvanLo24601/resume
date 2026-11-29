@@ -1,4 +1,4 @@
-# Evan — Engineering Portfolio
+# Evan — Resume
 
 Static copy of the existing portfolio, imported from Sites version 7 on November 29, 2026.
 
@@ -7,8 +7,7 @@ Static copy of the existing portfolio, imported from Sites version 7 on November
 In Settings → Pages, select **Deploy from a branch**, then **main** and **/(root)**. Save.
 
 Expected website address after deployment:
-https://EvanLo24601.github.io/engineering-portfolio/
-
+https://evanlo24601.github.io/resume/
 ## Editing
 
 The five pages are `index.html`, `intake.html`, `vision.html`, `lidar.html`, and `outreach.html`. Shared styles are in `style.css`; photos, video posters, videos, and the linked PDF are in `assets/`.
