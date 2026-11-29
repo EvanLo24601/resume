@@ -17,3 +17,52 @@
 .clip-gallery{display:grid;grid-template-columns:1fr;gap:12px}.clip-gallery .video-evidence{margin-top:18px}
 .story .media-subheading{margin-top:28px}.watch-link{display:block;width:fit-content;color:var(--blue);font-size:15px;margin-top:18px;border-bottom:1px solid var(--blue)}
 @media(max-width:750px){.video-shell video{max-height:380px}.video-evidence.portrait .video-shell{max-width:300px}.video-evidence.portrait video{max-height:410px}.page-intro{font-size:19px}.story{padding:32px 0}.video-evidence{margin-top:18px}}
+
+/* One story at a time, on desktop and mobile. */
+.reading-flow main{max-width:960px;padding-inline:28px}
+.reading-flow .hero{grid-template-columns:1fr;padding:32px 0;gap:24px}
+.reading-flow .hero figure img{aspect-ratio:auto;max-height:540px;object-fit:contain}
+.reading-flow .intro{max-width:680px}
+.reading-flow .projects,.reading-flow .about{display:block}
+.reading-flow .project{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:28px 0}
+.reading-flow .project-name{order:-3;margin:0 0 10px}
+.reading-flow .project p{order:-2;max-width:680px;margin:0 0 10px}
+.reading-flow .project small{order:-1;margin-bottom:18px;font-size:14px}
+.reading-flow .project-img img{height:auto;max-height:440px;object-fit:contain}
+.reading-flow .project-img>span{display:none}
+.reading-flow .about{margin-top:32px;padding:28px 0}
+.reading-flow .about h2{margin-bottom:20px}
+.reading-flow .page-head{padding:30px 0 24px}
+.reading-flow .page-head h1{font-size:clamp(38px,5vw,58px)}
+.reading-flow .contents{display:block;font-size:14px;padding:14px 0}
+.reading-flow .contents a{display:block;padding:4px 0}
+.reading-flow .story{padding:30px 0}
+.reading-flow .story-title{display:block;margin-bottom:20px}
+.reading-flow .story-title h2{font-size:clamp(28px,4vw,38px)}
+.reading-flow .story-beat{display:block;margin:0;padding:22px 0}
+.reading-flow .story-beat + .story-beat{border-top:1px solid var(--line)}
+.reading-flow .story h3{font-size:25px;margin:0 0 12px}
+.reading-flow .story article p:not(.caption){font-size:20px;line-height:1.65;max-width:70ch;margin:0 0 16px}
+.reading-flow .photo-evidence,.reading-flow .story-beat>figure{margin:20px 0 28px}
+.reading-flow .photo img{height:auto;max-height:560px;object-fit:contain}
+.reading-flow figcaption,.reading-flow .caption{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;margin:10px 0 0}
+.reading-flow .meta,.reading-flow .eyebrow{font-size:14px}
+.reading-flow .clip-meta{font-size:13px}
+.reading-flow .video-evidence{margin:24px 0 30px}
+.reading-flow .video-shell video{max-height:520px}
+.reading-flow .video-evidence.portrait .video-shell{max-width:340px;margin:0}
+.reading-flow .video-evidence.portrait video{max-height:520px}
+.reading-flow .endnote{padding:28px 0;display:block}
+.reading-flow .endnote p{font-size:16px;margin:0 0 8px}
+.reading-flow .endnote .button{margin:0}
+.reading-flow footer{font-size:14px}
+@media(max-width:750px){
+.reading-flow main{padding-inline:20px}
+.reading-flow header{position:static}
+.reading-flow .story{padding:26px 0}
+.reading-flow .story-beat{padding:20px 0}
+.reading-flow .story article p:not(.caption){font-size:18px}
+.reading-flow .video-shell video,.reading-flow .photo img{max-height:440px}
+.reading-flow .page-head .eyebrow{margin-top:20px}
+}
+
