@@ -1,3 +1,106 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta content="noindex, nofollow, noimageindex" name="robots"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Evan’s engineering portfolio: mechanism development, computer vision, LiDAR robotics and teaching." name="description"/><title>Following a moving target. — Evan</title><link href="style.css" rel="stylesheet"/></head><body class="reading-flow"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">EVAN<span> / ENGINEERING</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="intake.html">Intake</a><a href="vision.html">Vision</a><a aria-current="page" href="lidar.html">LiDAR</a><a href="outreach.html">People</a></nav></header><main id="main"><div class="page-head"><a class="back" href="index.html">Selected work</a><p class="eyebrow">Hardware and sensor integration · Started August 3, 2026</p><h1>Following a moving target.</h1></div><div class="contents"><a href="#step-0">Following a moving target</a></div><section class="story" id="step-0"><div class="story-title"><div><h2>Following a moving target</h2><p class="meta">Hardware and sensor integration  ·  August 2026–Present</p></div></div><article class="story-beat"><h3>My hardware responsibilities</h3><p>I designed the component layout for the Mecanum-wheel chassis. I also selected, mounted and connected the LiDAR sensor, configured it, and troubleshot its readings. I began the project on August 3, 2026.</p><figure><a aria-label="Open LiDAR chassis CAD image" class="photo" href="assets/lidar-cad.png" rel="noopener" target="_blank"><img alt="CAD model of the LiDAR robot, showing the top plate, raised sensor mount, electronics opening and motors beneath the chassis." src="assets/lidar-cad.png"/></a><figcaption>CAD layout · Chassis plate, LiDAR mount, electronics opening and drive motors.</figcaption></figure></article><article class="story-beat"><h3>Team progress and the next goal</h3><p>My classmate developed the software. Together, we have a prototype that can follow a moving object. The intended application is to follow an iRobot robotic vacuum, generating its path in real time and moving along it.</p><p>The moving-object following behavior is our current result. Following the vacuum and generating its path in real time remain the project goal.</p><figure><a aria-label="Open assembled LiDAR prototype photo" class="photo" href="assets/photo-16.jpg" rel="noopener" target="_blank"><img alt="Assembled Mecanum-wheel robot with mounted LiDAR sensor and electronics." src="assets/photo-16.jpg"/></a><figcaption>Built prototype · LiDAR and electronics mounted on the Mecanum-wheel chassis.</figcaption></figure></article></section><div class="endnote"><p>Continue the story</p><a class="button" href="outreach.html">Continue to leadership and outreach</a></div></main><footer><span>EVAN / SELECTED WORK</span><a href="assets/Evan_Engineering_Portfolio.pdf" rel="noopener" target="_blank">Read the complete portfolio</a><a href="#main">Back to top</a></footer></body></html>
+<html lang="en"><head><meta content="noindex, nofollow, noimageindex" name="robots"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Evan Lo’s LiDAR robot project, from chassis design and sensor wiring to a driving test on a marked course." name="description"/><title>Following a moving target. — Evan</title><link href="style.css" rel="stylesheet"/><style>
+  .reading-flow .contents {display:flex;gap:6px 28px;flex-wrap:wrap}
+  .reading-flow .contents a {color:var(--blue)}
+  .reading-flow .contents a:hover {text-decoration:underline}
+  .reading-flow .story-title {margin-bottom:12px}
+  .reading-flow .story-beat {padding:0}
+  .reading-flow .story-beat>figure {margin-bottom:0}
+  .reading-flow .build-photos {display:grid;grid-template-columns:0.75fr 1.0234fr 0.5625fr;gap:16px;margin-top:22px}
+  .build-photos figure, .drive-demo>* {min-width:0}
+  .build-photos .photo img {width:100%}
+  .reading-flow .drive-demo {display:grid;grid-template-columns:minmax(200px,290px) 1fr;gap:clamp(24px,4vw,46px);align-items:start}
+  .reading-flow .drive-demo .video-evidence {margin:0}
+  .reading-flow .drive-demo .video-shell {aspect-ratio:9/16;border:0}
+  .reading-flow .drive-demo .video-evidence.portrait video {height:100%;width:100%;max-height:none}
+  .reading-flow .drive-demo h3 {margin-top:28px}
+  .reading-flow .drive-demo .text-link:hover {color:#1735aa}
+  .drive-demo .clip-meta {margin:0 0 12px}
+  @media(max-width:710px){
+    .reading-flow .build-photos,.reading-flow .drive-demo {display:flex;flex-direction:column;gap:24px}
+    .reading-flow .drive-demo .video-evidence {width:min(100%,315px);align-self:center}
+    .reading-flow .build-photos figure {width:100%}
+    .reading-flow .build-photos .photo img {max-height:65vh}
+    .reading-flow .contents {gap:2px 20px}
+    .reading-flow .drive-demo h3 {margin-top:20px}
+  }
+</style></head><body class="reading-flow"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">EVAN<span> / ENGINEERING</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="intake.html">Intake</a><a href="vision.html">Vision</a><a aria-current="page" href="lidar.html">LiDAR</a><a href="outreach.html">People</a></nav></header><main id="main"><div class="page-head"><a class="back" href="index.html">Selected work</a><p class="eyebrow">Hardware and sensor integration · August 3, 2026–Present</p><h1>Following a moving target.</h1>
+  <p class="page-intro">I designed the chassis layout and integrated the LiDAR sensor for a robot that follows a moving object. My classmate wrote the software, and we worked together on ROS 2 and PID control.</p>
+</div>
+<div class="contents" role="navigation" aria-label="Project sections">
+  <a href="#step-0">Chassis design</a>
+  <a href="#assembly">Assembly and sensor checks</a>
+  <a href="#drive-test">Driving test · 2:34</a>
+</div>
+<section class="story" id="step-0">
+  <div class="story-title"><h2>Chassis design</h2></div>
+  <article class="story-beat">
+    <p>I laid out the four Mecanum drive motors beneath the chassis plate in CAD. I left an opening for the electronics and raised the LiDAR mount above the plate.</p>
+    <figure>
+      <a class="photo" href="assets/lidar-cad.png" target="_blank" rel="noopener" aria-label="Open the chassis CAD model at full size">
+        <img width="1639" height="879" alt="Gray chassis plate with a raised LiDAR mount, a rectangular electronics opening and yellow motors underneath." src="assets/lidar-cad.png"/>
+      </a>
+      <figcaption>The CAD model shows how the sensor, electronics and motors fit on one plate.</figcaption>
+    </figure>
+  </article>
+</section>
+<section class="story" id="assembly">
+  <div class="story-title"><h2>Assembly and sensor checks</h2></div>
+  <article class="story-beat">
+    <p>I selected the LiDAR sensor, mounted it above the controller and wired the chassis. When scans went missing, I checked the sensor configuration, decoded the hexadecimal readings and investigated interference from the surroundings.</p>
+    <div class="build-photos">
+      <figure>
+        <a class="photo" href="assets/lidar-wiring.jpg" target="_blank" rel="noopener" aria-label="Open the wiring photo at full size">
+          <img width="1200" height="1600" loading="lazy" src="assets/lidar-wiring.jpg" alt="Evan connecting wires between the four Mecanum wheels on the workbench."/>
+        </a>
+        <figcaption>Connecting the wiring beneath the top plate.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="assets/photo-16.jpg" target="_blank" rel="noopener" aria-label="Open the mounted sensor photo at full size">
+          <img width="786" height="768" loading="lazy" src="assets/photo-16.jpg" alt="Mounted LiDAR sensor and exposed controller on the assembled chassis."/>
+        </a>
+        <figcaption>The LiDAR sensor sits above the controller and wheels.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="assets/lidar-bench.jpg" target="_blank" rel="noopener" aria-label="Open the assembled robot photo at full size">
+          <img width="900" height="1600" loading="lazy" src="assets/lidar-bench.jpg" alt="Assembled robot beside a laptop with its battery pack, controller and LiDAR connected."/>
+        </a>
+        <figcaption>The assembled robot on the test bench.</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+<section class="story" id="drive-test">
+  <div class="story-title"><h2>Driving the test course</h2></div>
+  <article class="story-beat drive-demo">
+    <figure class="video-evidence portrait">
+      <div class="video-shell">
+        <video id="course" aria-label="Mecanum-wheel robot on the test course" aria-describedby="course-caption" controls playsinline muted poster="assets/video/lidar-course.jpg" preload="none" width="432" height="768">
+          <source src="assets/video/lidar-course.mp4" type="video/mp4"/>
+          <a href="assets/video/lidar-course.mp4">Watch the driving test</a>
+        </video>
+      </div>
+    </figure>
+    <div>
+      <span class="clip-meta">DRIVING TEST · 2:34 · NO AUDIO</span>
+      <p id="course-caption">The prototype starts in the green square and drives to a red one. Watch how the chassis changes direction as it passes between the yellow cones.</p>
+      <a class="text-link" id="cones" href="assets/video/lidar-course.mp4#t=72">Jump to the cones at 1:12</a>
+      <h3>Our next goal</h3>
+      <p>We want the robot to follow an iRobot vacuum, trace its path in real time and drive along the same route.</p>
+    </div>
+  </article>
+</section>
+<div class="endnote"><p>Continue the story</p><a class="button" href="outreach.html">Continue to leadership and outreach</a></div></main><footer><span>EVAN / SELECTED WORK</span><a href="assets/Evan_Engineering_Portfolio.pdf" rel="noopener" target="_blank">Read the complete portfolio</a><a href="#main">Back to top</a></footer><script defer src="media.js"></script>
+<script>
+  const course = document.getElementById('course');
+  document.getElementById('cones').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    course.currentTime = 72;
+    course.focus({preventScroll:true});
+    course.scrollIntoView({block:'center'});
+    course.play().catch(() => {});
+  });
+</script>
+</body></html>
 
