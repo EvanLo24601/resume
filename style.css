@@ -66,3 +66,17 @@
 .reading-flow .page-head .eyebrow{margin-top:20px}
 }
 
+
+/* Keep all six destinations visible, including on small screens. */
+@media (max-width:930px) {
+ header nav {gap:clamp(13px,2.15vw,21px)}
+}
+@media (max-width:550px) {
+ .reading-flow header {gap:12px;padding:14px 5% 7px}
+ .reading-flow header .brand span {display:inline}
+ .reading-flow header nav {display:flex;width:100%;gap:0;justify-content:space-between;align-items:center;flex-wrap:wrap}
+ .reading-flow header nav a {min-height:40px;display:inline-flex;align-items:center}
+}
+@media (max-width:359px) {
+ .reading-flow header nav {font-size:12px}
+}
