@@ -27,19 +27,10 @@
 .drone .build figure {grid-column:1;grid-row:1;max-width:340px}
 .drone .build>div {grid-column:2}
 .drone .build p:last-child,.drone .link-back p:last-child {margin-bottom:0}
-.drone .offset-figure {max-width:810px;margin:28px 0 36px}
-.drone .offset-box {background:#f0f3ef;border:1px solid #ced7d2;border-radius:16px;overflow:hidden}
-.drone .offset-sketch {display:block;width:100%;height:auto}
-.drone .key,.drone .key span {display:flex;gap:22px;align-items:center}
-.drone .key {padding:15px 22px;line-height:1.3;font:14px monospace;color:#394c42}
-.drone .key span {gap:9px}
-.drone .key i {display:inline-block;width:11px;height:11px}
-.drone .target-key {background:#e2f2e8;border:2px solid #12664f;border-radius:50%}
-.drone .drone-key {background:var(--blue);border-radius:2px}
-.drone .control-panel:not([hidden]) {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) minmax(155px,auto);gap:20px;padding:10px 22px;background:#fff;border-top:1px solid #d5dcd5;font-size:16px}
-.drone .control-panel input {width:100%;margin:0;cursor:ew-resize;min-height:44px;accent-color:var(--blue)}
-.drone .control-panel input:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
-.drone .control-panel output {color:#173daa;text-align:right;font-weight:bold}
+.drone .pid {max-width:70ch;margin:24px 0 36px;font-size:clamp(18px,1.48vw,20px);line-height:1.55;color:#38483f}
+.drone .pid div {display:grid;grid-template-columns:8em 1fr;gap:12px;border-top:1px solid var(--line);padding:15px 0}
+.drone .pid dt {font-weight:650;color:var(--ink)}
+.drone .pid dd {margin:0}
 .drone .link-back {border-left:3px solid var(--blue);padding-left:22px;max-width:80ch}
 .drone .link-back h3 {font-weight:650;letter-spacing:-.55px}
 @media(max-width:760px){
@@ -49,14 +40,12 @@
  .drone .page-head .eyebrow {margin-top:10px}
  .drone .page-head h1 {font-size:min(12vw,58px)}
  .drone .story {padding:30px 0}
- .drone .offset-figure {margin:22px 0 28px}
- .drone .key {padding:12px 14px;font-size:13px}
- .drone .control-panel:not([hidden]) {grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px 4px;font-size:14px}
- .drone .control-panel input {grid-column:1/-1;grid-row:2}
+ .drone .pid {margin-bottom:20px}
+ .drone .pid div {display:block;padding:13px 0}
+ .drone .pid dt {margin-bottom:3px}
  .drone .link-back {padding-left:16px}
  .drone .endnote .button {gap:8px;padding:12px 16px}
 }
-@media(max-width:360px){.drone .control-panel:not([hidden]) {font-size:13px;padding-inline:10px}}
 </style>
 </head>
 <body class="reading-flow drone">
@@ -100,58 +89,12 @@
 <section aria-labelledby="flight-heading" class="story test" id="flight-tests">
   <p class="eyebrow">02 / FLIGHT TESTS</p>
   <h2 id="flight-heading">Holding position in the wind</h2>
-  <p>During testing, I watched what happened after a gust moved the drone. A slow correction could let it drift farther. An aggressive one could send it past the point it was trying to hold.</p>
-  <p>I adjusted the proportional, integral and derivative (PID) settings and watched how the aircraft recovered. I was looking for a response that brought it back to its target without swinging past it.</p>
-
-  <figure class="offset-figure" id="offset-figure">
-    <div class="offset-box">
-      <div class="key" aria-hidden="true">
-        <span><i class="target-key"></i>Target</span>
-        <span><i class="drone-key"></i>Drone</span>
-      </div>
-      <svg class="offset-sketch" viewBox="0 0 600 188" role="img" aria-labelledby="sketch-title sketch-desc">
-        <title id="sketch-title">Position error in a hover</title>
-        <desc id="sketch-desc">Top view of a drone displaced to the right of its target. The line between the two positions represents the position error.</desc>
-        <defs>
-          <pattern id="plot-grid" x="0" y="4" width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M30 0H0V30" stroke="#cdd8d3" fill="none" stroke-width="1"/>
-          </pattern>
-          <g id="rotor">
-            <circle r="23" fill="#f7fbff" stroke="currentColor" stroke-width="2.4"/>
-            <path d="M-15 9 Q-16 1 0 0 Q16 -1 15 -9 Q5 -12 0 0 Q-5 12 -15 9" fill="currentColor"/>
-            <circle r="4" fill="currentColor"/>
-          </g>
-        </defs>
-        <rect x="0" y="0" width="600" height="188" fill="url(#plot-grid)"/>
-        <path d="M28 94H572" stroke="#acb9b2" stroke-dasharray="4 7" stroke-width="1.4"/>
-        <g stroke="#12664f" stroke-width="2.6" fill="none" transform="translate(300 94)">
-          <circle r="17" fill="#e2f2e8"/>
-          <path d="M0 -28V-9 M0 9V28 M-28 0H-9 M9 0H28"/>
-          <circle r="3" fill="#12664f"/>
-        </g>
-        <g stroke="#264de3" stroke-width="2.4">
-          <line x1="300" y1="94" x2="460" y2="94" id="gap-line"/>
-          <line id="measure-start" x1="300" y1="94" x2="300" y2="165" stroke-dasharray="3 5" stroke-width="1.5"/>
-          <path d="M460 94V165 M300 156V165H460V156" id="measure" fill="none" stroke-width="1.5"/>
-        </g>
-        <circle id="on-target" visibility="hidden" cx="300" cy="94" r="70" stroke="#12664f" fill="none" stroke-width="2.5" stroke-dasharray="7 5"/>
-        <g id="aircraft" transform="translate(460 94)" color="#264de3">
-          <path d="M-33 -33L33 33M-33 33L33 -33" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-          <use href="#rotor" x="-33" y="-33"/><use href="#rotor" x="33" y="-33"/>
-          <use href="#rotor" x="-33" y="33"/><use href="#rotor" x="33" y="33"/>
-          <rect x="-14" y="-20" width="28" height="40" rx="7" fill="currentColor"/>
-          <path d="M-6 -8L0 -14L6 -8" fill="none" stroke="#fff" stroke-width="2.6"/>
-          <circle r="3" fill="#fff"/>
-        </g>
-      </svg>
-      <div class="control-panel" hidden>
-        <label for="offset">Move the drone</label>
-        <input id="offset" type="range" min="-220" max="220" step="20" value="160" aria-describedby="sketch-note" aria-valuetext="Right of target. Correct to the left.">
-        <output for="offset" id="direction">Correct to the left</output>
-      </div>
-    </div>
-    <figcaption id="sketch-note">In this illustration, the gap between the drone and its hover target represents position error.</figcaption>
-  </figure>
+  <p>At the same distance from the hover point, the drone could be drifting farther away or already heading back. When I adjusted the proportional, integral and derivative (PID) settings, I watched how quickly it returned and whether it swung past the target.</p>
+  <dl class="pid">
+    <div><dt>Proportional</dt><dd>How far off is the drone right now? A larger error calls for a stronger correction.</dd></div>
+    <div><dt>Integral</dt><dd>Has it stayed off to one side? Adding up the error over time helps counter a steady push from the wind.</dd></div>
+    <div><dt>Derivative</dt><dd>How fast is the error changing? This term can slow the correction as the drone approaches its target, reducing overshoot.</dd></div>
+  </dl>
   <div class="link-back">
     <h3>A moving target and a fixed one</h3>
     <p>I designed my <a href="lidar.html#step-0" class="text-link">LiDAR robot</a> to follow a moving vacuum. When the drone hovers, the target stays put and the wind moves the aircraft. Both projects made me think about how much the controller should correct for the gap.</p>
@@ -160,34 +103,5 @@
 <div class="endnote"><p>Continue the story</p><a class="button" href="outreach.html">Continue to leadership and outreach</a></div>
 </main>
 <footer><span>EVAN / SELECTED WORK</span><a href="assets/Evan_Engineering_Portfolio.pdf" rel="noopener" target="_blank">Engineering portfolio (PDF)</a><a href="#main">Back to top</a></footer>
-<script>
-(() => {
-  const figure = document.getElementById("offset-figure");
-  const panel = figure.querySelector(".control-panel");
-  const slider = figure.querySelector("#offset");
-  const direction = figure.querySelector("#direction");
-  const aircraft = figure.querySelector("#aircraft");
-  const gap = figure.querySelector("#gap-line");
-  const measure = figure.querySelector("#measure");
-  const description = figure.querySelector("#sketch-desc");
-  const update = () => {
-    const offset = Number(slider.value);
-    const x = 300 + offset;
-    aircraft.setAttribute("transform", "translate(" + x + " 94)");
-    gap.setAttribute("x2", String(x));
-    measure.setAttribute("d", "M" + x + " 94V165 M300 156V165H" + x + "V156");
-    figure.querySelector("#on-target").setAttribute("visibility", offset ? "hidden" : "visible");
-    figure.querySelector("#measure-start").setAttribute("visibility", offset ? "visible" : "hidden");
-    const correction = offset > 0 ? "Correct to the left" : offset < 0 ? "Correct to the right" : "On target";
-    const side = offset > 0 ? "Right of target" : offset < 0 ? "Left of target" : "Centered";
-    if (direction.value !== correction) direction.value = correction;
-    slider.setAttribute("aria-valuetext", side + ". " + correction + ".");
-    description.textContent = "Top view of the drone relative to its hover target. " + side + ". " + correction + ".";
-  };
-  slider.addEventListener("input", update);
-  update();
-  panel.hidden = false;
-})();
-</script>
 </body>
 </html>
